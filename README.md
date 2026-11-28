@@ -70,12 +70,10 @@ flowchart TB
 #### （2）60 轮训练 Checkpoint 扫测演化与 `t=4` 黄金校准
 ![训练演化曲线与四轮黄金校准](assets/training_sweeps_curves.png)
 
-#### （3）系统加速（`2.4×` 零近似）与 Anti-Collapse 分层奖励死组救活（`38.3% → 8.3%`）
-![核心系统优化与算法改进消融实证](assets/engineering_ablations.png)
 
 ---
 
-## 三、核心算法与工程创新摘要
+## 三、核心算法实现
 
 | 维度 | 核心改进 | 实现模块 | 实测收益 |
 | :--- | :--- | :--- | :--- |
@@ -133,8 +131,6 @@ Ecom-RL/
 ---
 
 ## 五、环境准备与复现指南（标准 CLI 示例）
-
-> 本仓库不包含模型权重、运行日志或服务器绑定的 `.sh` 脚本；所有路径均通过 `ECOM_RL_ROOT`（默认当前仓库根目录）参数化。
 
 ### 5.1 安装依赖与配置密钥
 
@@ -200,25 +196,7 @@ python -m verl.trainer.main_ppo \
 python -m ecom_rl.instruct_grpo.analyze_eval path/to/eval_output/results.json
 ```
 
-> **提示**：`verl 0.6.1` 启动方法 2 / 3 时，也可按标准 Hydra CLI 覆写参数（例如 `trainer.n_gpus_per_node=2`、`actor_rollout_ref.rollout.agent.agent_loop_config_path=configs/method3_agent_loop_run2.yaml`），具体完整超参请查阅 `configs/method2_instruct_grpo_run1.yaml` 与 `configs/method3_instruct_grpo_run2.yaml`。
 
 ---
 
-## 六、数据集说明与核心方法论要点
 
-- **数据集卡片**：详见 [**`data/README.md`**](data/README.md)（853 条 Non-CoT 轨迹构造细节、2 项数据修复、严格防泄漏证明与校验和）。
-- **核心结论摘要**：
-  1. **裸 Base 解锁可行**：解冻 6 个共享协议 Token 行（FP32）+ LoRA SFT 将裸基座 `test-40` 从 `0.0%` 推至 `57.5%`，在线 GRPO 进一步推至单种子峰值 **`70.0%`**，并在 4 试验下实现 `Pass^1..Pass^4` 与 `Pass@4` 全维度占优。
-  2. **两种死组治理范式互补**：方法 1 通过采样侧动态覆盖（`mixed-batch-coverage-v1`）保持纯 `{0,1}` 目标下 100% 有效更新；方法 3 通过奖励侧 Anti-Collapse 分层奖励零额外裁判成本将死组率由 `38.3%` 降至 `8.3%`，把 `Pass@4` 推高至 **`90.0%` (36/40)**。
-  3. **多轮 `Pass^k` 选模不可替代**：方法 3 单轮峰值 `Step 55 (62.5%)` 在 `t=4` 终评回落至 `50.0%`，而余弦收官的 `Step 60` 稳定在 `59.38%` / `Pass@4=90.0%`，说明小样本多轮 Agent 基准必须以多轮 `Pass^k` 选模。
-
----
-
-## 七、致谢与开源协议
-
-本项目基于以下优秀开源项目构建，特此致谢：
-- [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench)（$\tau^3$-bench / `tau2-bench` Retail 官方环境与评测器，MIT License）
-- [volcengine/verl](https://github.com/volcengine/verl)（`verl 0.6.1` 分布式强化学习与异步 `AgentLoop` 框架，Apache-2.0 License）
-- [QwenLM/Qwen3](https://github.com/QwenLM/Qwen3)（`Qwen3-4B-Base` 与 `Qwen3-4B-Instruct-2507` 基座模型）
-
-本仓库源代码采用 **Apache-2.0** 协议开源，详见 [`LICENSE`](LICENSE)。
