@@ -1,0 +1,2 @@
+- name: tau_retail_official
+  _target_: ecom_rl.base_sft_grpo.grpo.agent_loop.OfficialRetailAgentLoop

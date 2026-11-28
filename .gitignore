@@ -1,0 +1,40 @@
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Environments, caches, upstream vendor checkouts
+envs/
+cache/
+tmp/
+src/
+
+# Local docs, evaluation summaries, and tests (kept local, not tracked)
+docs/
+reports/
+tests/
+
+# Model weights, checkpoints, logs, large raw rollout dumps
+models/
+artifacts/
+logs/
+outputs/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+*.tar.gz
+*.whl
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

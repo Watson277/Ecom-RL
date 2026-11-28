@@ -1,0 +1,32 @@
+{
+  "status": "COMPLETE",
+  "run_sha256": "a7ef4cccf47c34313c644afd209226f3854326b66a28fac63f757f19f4cb40d9",
+  "model": "models/Qwen3-4B-Base",
+  "episodes": 853,
+  "episodes_by_source": {
+    "official_train60": 280,
+    "synthetic_retail": 573
+  },
+  "decisions": 7646,
+  "target_tokens": 521229,
+  "max_sequence_length": 13808,
+  "candidate_statuses": {
+    "ACCEPTED": 853,
+    "QUALITY_REJECTED": 17,
+    "OFFICIAL_ZERO": 188,
+    "FAILED_TEACHER_PROTOCOL": 12
+  },
+  "official_scores": {
+    "1.0": 870,
+    "0.0": 188,
+    "None": 12
+  },
+  "selected_count": 853,
+  "files": {
+    "train.jsonl.gz": "79ef69e292945e046667eb04b2957a3ba7f6a7f68b48d3919c33fa2ad451783e",
+    "train.jsonl_uncompressed_sha256": "ad3d5e4b67a9ffcc78d403b89ef295606f089bfd07f6f98376939877c6cee0da",
+    "retail_tools.json": "a338894f3ef5bb8fe25a14eb433c3b4ec36dbed4d527f2253198961d63224e4c",
+    "selected_episodes.json": "600a492b58493f7d13a8365b67b245cce8792eaeae420dedc0a51488ad562f42",
+    "sample_10.jsonl": "d6607d11d2eccfda69b8f43cb607cda220251c6089d9e52943aea42543a71dde"
+  }
+}

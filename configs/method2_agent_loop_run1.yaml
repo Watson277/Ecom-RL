@@ -1,0 +1,12 @@
+- name: tau2_retail_agent
+  _target_: ecom_rl.instruct_grpo.agent_loop.Tau2RetailAgentLoop
+  max_steps: 36
+  max_tool_errors: 8
+  max_user_sim_concurrency: 6
+  max_api_retries: 4
+  user_llm: openai/glm-5.3-flash
+  user_temperature: 0.0
+  user_max_tokens: 3072
+  user_timeout: 45
+  reward_shaping: false
+  trace_log_path: ${oc.env:ECOM_RL_ROOT,.}/logs/rollout_traces_run1.jsonl

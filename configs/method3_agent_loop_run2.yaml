@@ -1,0 +1,18 @@
+- name: tau2_retail_agent
+  _target_: ecom_rl.instruct_grpo.agent_loop.Tau2RetailAgentLoop
+  max_steps: 36
+  max_tool_errors: 8
+  max_user_sim_concurrency: 6
+  max_api_retries: 4
+  user_llm: openai/glm-5.3-flash
+  user_temperature: 0.0
+  user_max_tokens: 3072
+  user_timeout: 45
+  # Method 3 (Run 2): Anti-collapse verifiable two-tier reward shaping
+  # Success in [0.94, 1.00]; Failure in [-0.30, 0.30] (>= 0.64 anti-hacking margin)
+  reward_shaping: true
+  action_recall_weight: 0.25
+  tool_error_penalty: 0.04
+  success_error_penalty: 0.02
+  lazy_transfer_penalty: 0.15
+  trace_log_path: ${oc.env:ECOM_RL_ROOT,.}/logs/rollout_traces_run2.jsonl

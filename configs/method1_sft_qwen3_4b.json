@@ -1,0 +1,49 @@
+{
+  "run_id": "method1-sft-qwen3-4b-base-v1",
+  "model": "models/Qwen3-4B-Base",
+  "model_manifest": "configs/qwen3-4b-base-model-manifest.json",
+  "dataset": "data/sft_qwen3_4b_non_cot",
+  "output": "artifacts/method1/sft-qwen3-4b-base",
+  "non_cot": true,
+  "tool_count": 16,
+  "world_size": 3,
+  "seed": 2026112401,
+  "epochs": 3,
+  "micro_batch": 1,
+  "effective_batch": 24,
+  "weighting": "sqrt",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.05,
+  "max_grad_norm": 1.0,
+  "max_sequence_length": 16384,
+  "max_new_tokens": 1024,
+  "attention": "flash_attention_2",
+  "save_every_steps": 150,
+  "smoke_updates": 12,
+  "lora": {
+    "r": 64,
+    "lora_alpha": 128,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "protocol": {
+    "learning_rate": 0.001,
+    "tokens": [
+      "<|im_start|>",
+      "<|im_end|>",
+      "<tool_call>",
+      "</tool_call>",
+      "<think>",
+      "</think>"
+    ]
+  }
+}

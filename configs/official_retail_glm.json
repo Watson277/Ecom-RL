@@ -1,0 +1,17 @@
+{
+  "user_model": "glm-5.3-flash",
+  "nl_judge_model": "glm-5.3-flash",
+  "api_parameters": {
+    "temperature": 0,
+    "max_tokens": 8192,
+    "thinking": {"type": "enabled"},
+    "reasoning_effort": "low"
+  },
+  "request_timeout_seconds": 120,
+  "rollout": {"max_http_retries": 2},
+  "max_http_attempts_per_worker": 120000,
+  "max_steps": 200,
+  "max_errors": 10,
+  "episode_timeout_seconds": 1800,
+  "comparability": "Native task/user/evaluator; GLM variant with declared Qwen token budgets; not default leaderboard configuration"
+}

@@ -1,0 +1,214 @@
+{
+  "seed": 20261008,
+  "dev_fraction": 0.15,
+  "stratification": "unique native mutation families; singleton strata remain train",
+  "integration_fixture_ids": [
+    "57",
+    "66",
+    "69",
+    "73",
+    "88"
+  ],
+  "official_train_work": [
+    "0",
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "8",
+    "11",
+    "13",
+    "19",
+    "20",
+    "21",
+    "23",
+    "25",
+    "28",
+    "29",
+    "30",
+    "31",
+    "34",
+    "35",
+    "37",
+    "43",
+    "44",
+    "46",
+    "50",
+    "52",
+    "54",
+    "57",
+    "58",
+    "59",
+    "66",
+    "67",
+    "69",
+    "72",
+    "73",
+    "75",
+    "76",
+    "78",
+    "80",
+    "82",
+    "83",
+    "84",
+    "85",
+    "87",
+    "88",
+    "89",
+    "91",
+    "92",
+    "95",
+    "96",
+    "98",
+    "99",
+    "103",
+    "105",
+    "106",
+    "109",
+    "110",
+    "112",
+    "113"
+  ],
+  "official_dev": [
+    "1",
+    "10",
+    "14",
+    "15",
+    "16",
+    "22",
+    "24",
+    "41",
+    "47",
+    "48",
+    "63",
+    "81",
+    "93",
+    "104",
+    "107"
+  ],
+  "official_test": [
+    "5",
+    "9",
+    "12",
+    "17",
+    "18",
+    "26",
+    "27",
+    "32",
+    "33",
+    "36",
+    "38",
+    "39",
+    "40",
+    "42",
+    "45",
+    "49",
+    "51",
+    "53",
+    "55",
+    "56",
+    "60",
+    "61",
+    "62",
+    "64",
+    "65",
+    "68",
+    "70",
+    "71",
+    "74",
+    "77",
+    "79",
+    "86",
+    "90",
+    "94",
+    "97",
+    "100",
+    "101",
+    "102",
+    "108",
+    "111"
+  ],
+  "family_counts": {
+    "address": {
+      "total": 4,
+      "dev": 1,
+      "train": 3
+    },
+    "address+cancel": {
+      "total": 1,
+      "dev": 0,
+      "train": 1
+    },
+    "address+cancel+modify_items": {
+      "total": 1,
+      "dev": 0,
+      "train": 1
+    },
+    "address+modify_items": {
+      "total": 6,
+      "dev": 1,
+      "train": 5
+    },
+    "address+modify_items+return": {
+      "total": 2,
+      "dev": 1,
+      "train": 1
+    },
+    "cancel": {
+      "total": 6,
+      "dev": 1,
+      "train": 5
+    },
+    "cancel+exchange": {
+      "total": 1,
+      "dev": 0,
+      "train": 1
+    },
+    "cancel+return": {
+      "total": 4,
+      "dev": 1,
+      "train": 3
+    },
+    "exchange": {
+      "total": 16,
+      "dev": 3,
+      "train": 13
+    },
+    "exchange+modify_items": {
+      "total": 1,
+      "dev": 0,
+      "train": 1
+    },
+    "exchange+return": {
+      "total": 1,
+      "dev": 0,
+      "train": 1
+    },
+    "modify_items": {
+      "total": 9,
+      "dev": 2,
+      "train": 7
+    },
+    "modify_items+return": {
+      "total": 1,
+      "dev": 0,
+      "train": 1
+    },
+    "read_only": {
+      "total": 4,
+      "dev": 1,
+      "train": 3
+    },
+    "return": {
+      "total": 15,
+      "dev": 3,
+      "train": 12
+    },
+    "transfer": {
+      "total": 2,
+      "dev": 1,
+      "train": 1
+    }
+  }
+}

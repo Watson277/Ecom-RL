@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecom-rl"
+version = "0.1.0"
+description = "Multi-Turn Agentic RL for tau3-bench Retail: Qwen3-4B-Base SFT->GRPO vs Qwen3-4B-Instruct Dr.GRPO & KL+Shaped GRPO"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "tau2==1.0.1",
+    "jsonschema>=4,<5",
+    "httpx==0.28.1",
+    "cloudpickle==3.1.2",
+    "omegaconf>=2.3",
+    "pandas>=2.0",
+    "pyarrow>=15.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.8.0",
+    "transformers>=4.56.2",
+    "peft>=0.17.1",
+    "accelerate>=1.15.0",
+    "verl==0.6.1",
+    "vllm>=0.8.5",
+    "safetensors>=0.4",
+    "loguru>=0.7",
+]
+dev = [
+    "pytest>=9.0",
+    "matplotlib>=3.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ecom_rl*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
